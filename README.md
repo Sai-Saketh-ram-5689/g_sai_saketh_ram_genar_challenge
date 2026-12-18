@@ -12,11 +12,15 @@ approves it.**
 
 ```bash
 pip install -r requirements.txt
-# create a .env file in the project root:
-#   GEMINI_API_KEY=your-key-here
+cp .env.example .env     # then set GEMINI_API_KEY (or choose groq / anthropic)
 python main.py           # runs the full pipeline, writes report_output.md
 python src/review.py     # interactive human review -> report_final.md
 ```
+
+The input dataset, `Bisoprolol_icsr_sample_1068rows (1).csv`, was supplied by the challenge and is not included in
+this repository. Place it in the project root before running `main.py`. Set `GENAR_DRY_RUN=1` to run the pipeline
+without calling a model. The committed `case_index.csv`, `review.json` and `report_final.md` are the outputs of the
+reviewed run.
 
 `main.py` is non-interactive by design (load → analyze → evidence → generate
 → validate → assemble). `review.py` is separate because a human-approval
