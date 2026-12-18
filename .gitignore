@@ -1,0 +1,6 @@
+# local secrets and Python caches (the committed outputs are intentional)
+.env
+__pycache__/
+*.py[cod]
+venv/
+.venv/
